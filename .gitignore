@@ -1,0 +1,18 @@
+# Compiled executables
+hostel_system
+*.out
+*.exe
+
+# Object files
+*.o
+
+# Temporary files
+temp_records.txt
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
