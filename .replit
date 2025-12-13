@@ -1,4 +1,4 @@
-modules = ["cpp-clang"]
+modules = ["cpp-clang", "python-3.11"]
 [agent]
 expertMode = true
 
@@ -18,9 +18,14 @@ args = "Hostel Leave Management System"
 name = "Hostel Leave Management System"
 author = "agent"
 
+[workflows.workflow.metadata]
+outputType = "webview"
+
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "g++ -o hostel_system main.cpp && ./hostel_system"
+args = "python3 -m http.server 5000"
+waitForPort = 5000
 
-[workflows.workflow.metadata]
-outputType = "console"
+[[ports]]
+localPort = 5000
+externalPort = 80
