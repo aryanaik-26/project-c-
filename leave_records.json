@@ -10,5 +10,29 @@
     "purpose": "Testing",
     "hasReturned": false,
     "createdAt": "2025-12-14T02:37:51.808291"
+  },
+  {
+    "id": 2,
+    "studentName": "xyz",
+    "rollNumber": "CS2024002",
+    "roomNumber": "B-121",
+    "dateOfLeave": "2025-12-14",
+    "timeOut": "11:00",
+    "expectedReturn": "2025-02-12T00:30",
+    "purpose": "MEDICAL ISSUES",
+    "hasReturned": false,
+    "createdAt": "2025-12-14T02:40:28.781648"
+  },
+  {
+    "id": 3,
+    "studentName": "ABC",
+    "rollNumber": "CS2024142",
+    "roomNumber": "B-231",
+    "dateOfLeave": "2025-12-14",
+    "timeOut": "10:30",
+    "expectedReturn": "2025-12-16T12:00",
+    "purpose": "HOLIDAY",
+    "hasReturned": false,
+    "createdAt": "2025-12-14T02:45:50.246060"
   }
 ]
