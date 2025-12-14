@@ -17,390 +17,114 @@
         </header>
 
         <nav class="nav-tabs">
-            <button class="tab-btn active" data-tab="ui">UI Visualization</button>
-            <button class="tab-btn" data-tab="explanation">How It Works</button>
-            <button class="tab-btn" data-tab="code">Code Structure</button>
-            <button class="tab-btn" data-tab="run">How to Run</button>
+            <button class="tab-btn active" data-tab="add">Add Leave Request</button>
+            <button class="tab-btn" data-tab="view">View All Records</button>
+            <button class="tab-btn" data-tab="search">Search Record</button>
         </nav>
 
         <main class="main-content">
-            <section id="ui" class="tab-content active">
-                <h2>📱 System UI Visualization</h2>
-                <p class="section-desc">This is a visual representation of how the system would look as a web application. The actual program runs in the console.</p>
+            <section id="add" class="tab-content active">
+                <h2>📝 Add New Leave Request</h2>
+                <p class="section-desc">Fill in the student details to record a new leave/outing request.</p>
                 
-                <div class="ui-demo">
-                    <div class="demo-sidebar">
-                        <div class="sidebar-header">
-                            <span class="sidebar-icon">📋</span>
-                            <span>Menu</span>
-                        </div>
-                        <ul class="sidebar-menu">
-                            <li class="menu-item active">
-                                <span class="menu-icon">➕</span>
-                                <span>Add Leave Request</span>
-                            </li>
-                            <li class="menu-item">
-                                <span class="menu-icon">📄</span>
-                                <span>View All Records</span>
-                            </li>
-                            <li class="menu-item">
-                                <span class="menu-icon">✅</span>
-                                <span>Mark Return</span>
-                            </li>
-                            <li class="menu-item">
-                                <span class="menu-icon">🔍</span>
-                                <span>Search Record</span>
-                            </li>
-                            <li class="menu-item exit">
-                                <span class="menu-icon">🚪</span>
-                                <span>Exit System</span>
-                            </li>
-                        </ul>
-                    </div>
-                    
-                    <div class="demo-main">
-                        <div class="form-section">
-                            <h3>📝 Add New Leave Request</h3>
-                            <form class="leave-form">
-                                <div class="form-row">
-                                    <div class="form-group">
-                                        <label>Student Name</label>
-                                        <input type="text" placeholder="Enter student name" value="Rahul Sharma">
-                                    </div>
-                                    <div class="form-group">
-                                        <label>Roll Number</label>
-                                        <input type="text" placeholder="Enter roll number" value="CS2024001">
-                                    </div>
-                                </div>
-                                <div class="form-row">
-                                    <div class="form-group">
-                                        <label>Room Number</label>
-                                        <input type="text" placeholder="Enter room number" value="A-204">
-                                    </div>
-                                    <div class="form-group">
-                                        <label>Date of Leave</label>
-                                        <input type="text" placeholder="DD/MM/YYYY" value="15/12/2024">
-                                    </div>
-                                </div>
-                                <div class="form-row">
-                                    <div class="form-group">
-                                        <label>Time Out</label>
-                                        <input type="text" placeholder="HH:MM" value="09:30">
-                                    </div>
-                                    <div class="form-group">
-                                        <label>Expected Return</label>
-                                        <input type="text" placeholder="Date/Time" value="17/12/2024 18:00">
-                                    </div>
-                                </div>
-                                <div class="form-group full-width">
-                                    <label>Purpose of Leave</label>
-                                    <input type="text" placeholder="Enter purpose" value="Going home for family function">
-                                </div>
-                                <button type="button" class="submit-btn">
-                                    <span>➕</span> Add Leave Request
-                                </button>
-                            </form>
-                        </div>
-                        
-                        <div class="records-section">
-                            <h3>📋 Recent Leave Records</h3>
-                            <div class="records-list">
-                                <div class="record-card">
-                                    <div class="record-header">
-                                        <span class="student-name">Rahul Sharma</span>
-                                        <span class="status status-out">Outside</span>
-                                    </div>
-                                    <div class="record-details">
-                                        <div class="detail"><span>Roll:</span> CS2024001</div>
-                                        <div class="detail"><span>Room:</span> A-204</div>
-                                        <div class="detail"><span>Date:</span> 15/12/2024</div>
-                                        <div class="detail"><span>Purpose:</span> Family function</div>
-                                    </div>
-                                </div>
-                                <div class="record-card">
-                                    <div class="record-header">
-                                        <span class="student-name">Priya Patel</span>
-                                        <span class="status status-in">Returned</span>
-                                    </div>
-                                    <div class="record-details">
-                                        <div class="detail"><span>Roll:</span> CS2024015</div>
-                                        <div class="detail"><span>Room:</span> B-108</div>
-                                        <div class="detail"><span>Date:</span> 12/12/2024</div>
-                                        <div class="detail"><span>Purpose:</span> Medical appointment</div>
-                                    </div>
-                                </div>
-                                <div class="record-card">
-                                    <div class="record-header">
-                                        <span class="student-name">Amit Kumar</span>
-                                        <span class="status status-out">Outside</span>
-                                    </div>
-                                    <div class="record-details">
-                                        <div class="detail"><span>Roll:</span> CS2024023</div>
-                                        <div class="detail"><span>Room:</span> A-312</div>
-                                        <div class="detail"><span>Date:</span> 14/12/2024</div>
-                                        <div class="detail"><span>Purpose:</span> Interview</div>
-                                    </div>
-                                </div>
+                <div class="form-container">
+                    <form id="leaveForm" class="leave-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="studentName">Student Name *</label>
+                                <input type="text" id="studentName" name="studentName" placeholder="Enter student name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="rollNumber">Roll Number *</label>
+                                <input type="text" id="rollNumber" name="rollNumber" placeholder="Enter roll number" required>
                             </div>
                         </div>
-                    </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="roomNumber">Room Number *</label>
+                                <input type="text" id="roomNumber" name="roomNumber" placeholder="Enter room number" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="dateOfLeave">Date of Leave *</label>
+                                <input type="date" id="dateOfLeave" name="dateOfLeave" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="timeOut">Time Out *</label>
+                                <input type="time" id="timeOut" name="timeOut" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="expectedReturn">Expected Return *</label>
+                                <input type="datetime-local" id="expectedReturn" name="expectedReturn" required>
+                            </div>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="purpose">Purpose of Leave *</label>
+                            <textarea id="purpose" name="purpose" placeholder="Enter the reason for leave" rows="3" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <span>➕</span> Add Leave Request
+                        </button>
+                    </form>
+                    <div id="addMessage" class="message"></div>
                 </div>
             </section>
 
-            <section id="explanation" class="tab-content">
-                <h2>🎓 How This System Works</h2>
+            <section id="view" class="tab-content">
+                <h2>📋 All Leave Records</h2>
+                <p class="section-desc">View all recorded leave requests and their current status.</p>
                 
-                <div class="explanation-grid">
-                    <div class="explanation-card">
-                        <div class="card-icon">💾</div>
-                        <h3>What is Backend Logic?</h3>
-                        <p>In real applications, the <strong>backend</strong> is the part that:</p>
-                        <ul>
-                            <li>Processes user input</li>
-                            <li>Stores data in databases</li>
-                            <li>Performs calculations</li>
-                            <li>Manages the application's logic</li>
-                        </ul>
-                        <p>In this project, our C++ program acts as the backend. It handles all the logic for adding, viewing, updating, and searching records!</p>
+                <div class="stats-bar">
+                    <div class="stat">
+                        <span class="stat-label">Total Records:</span>
+                        <span id="totalRecords" class="stat-value">0</span>
                     </div>
-                    
-                    <div class="explanation-card">
-                        <div class="card-icon">📁</div>
-                        <h3>File Handling = Simple Database</h3>
-                        <p>Real applications use databases like MySQL or MongoDB. In our beginner project, we use a <strong>text file</strong> as our database!</p>
-                        <div class="code-example">
-                            <div class="code-label">How data is stored in leave_records.txt:</div>
-                            <pre>Rahul Sharma|CS2024001|A-204|15/12/2024|09:30|17/12/2024|Family function|0
-Priya Patel|CS2024015|B-108|12/12/2024|10:00|12/12/2024|Medical|1</pre>
-                        </div>
-                        <p>Each line = One record. Fields separated by <code>|</code></p>
-                        <p>Last digit: <code>0</code> = Not returned, <code>1</code> = Returned</p>
+                    <div class="stat">
+                        <span class="stat-label">Currently Outside:</span>
+                        <span id="outsideCount" class="stat-value">0</span>
                     </div>
-                    
-                    <div class="explanation-card">
-                        <div class="card-icon">🔄</div>
-                        <h3>System Flow</h3>
-                        <div class="flow-diagram">
-                            <div class="flow-step">
-                                <span class="step-num">1</span>
-                                <span>Student requests leave</span>
-                            </div>
-                            <div class="flow-arrow">↓</div>
-                            <div class="flow-step">
-                                <span class="step-num">2</span>
-                                <span>Warden enters details in system</span>
-                            </div>
-                            <div class="flow-arrow">↓</div>
-                            <div class="flow-step">
-                                <span class="step-num">3</span>
-                                <span>C++ saves to file (leave_records.txt)</span>
-                            </div>
-                            <div class="flow-arrow">↓</div>
-                            <div class="flow-step">
-                                <span class="step-num">4</span>
-                                <span>Student returns → Status updated</span>
-                            </div>
-                            <div class="flow-arrow">↓</div>
-                            <div class="flow-step">
-                                <span class="step-num">5</span>
-                                <span>Warden can search/view anytime</span>
-                            </div>
-                        </div>
+                    <div class="stat">
+                        <span class="stat-label">Returned:</span>
+                        <span id="returnedCount" class="stat-value">0</span>
                     </div>
-                    
-                    <div class="explanation-card">
-                        <div class="card-icon">🌐</div>
-                        <h3>Comparison with Real Web Apps</h3>
-                        <table class="comparison-table">
-                            <thead>
-                                <tr>
-                                    <th>Component</th>
-                                    <th>Real Web App</th>
-                                    <th>Our Project</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Frontend</td>
-                                    <td>HTML/CSS/JS in browser</td>
-                                    <td>Console menu display</td>
-                                </tr>
-                                <tr>
-                                    <td>Backend</td>
-                                    <td>Node.js, Python, Java</td>
-                                    <td>C++ program</td>
-                                </tr>
-                                <tr>
-                                    <td>Database</td>
-                                    <td>MySQL, MongoDB</td>
-                                    <td>Text file (leave_records.txt)</td>
-                                </tr>
-                                <tr>
-                                    <td>Communication</td>
-                                    <td>HTTP requests</td>
-                                    <td>Direct function calls</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
+                    <button id="refreshBtn" class="refresh-btn">🔄 Refresh</button>
+                </div>
+                
+                <div id="recordsList" class="records-list">
+                    <div class="loading">Loading records...</div>
                 </div>
             </section>
 
-            <section id="code" class="tab-content">
-                <h2>📂 Code Structure Explained</h2>
+            <section id="search" class="tab-content">
+                <h2>🔍 Search Leave Record</h2>
+                <p class="section-desc">Search for a specific student's leave record by roll number.</p>
                 
-                <div class="code-structure">
-                    <div class="file-card">
-                        <div class="file-header">
-                            <span class="file-icon">📄</span>
-                            <span class="file-name">main.cpp</span>
-                        </div>
-                        <div class="file-content">
-                            <p><strong>The main C++ program</strong> - This is where all the logic lives!</p>
-                            <h4>Key Components:</h4>
-                            <ul>
-                                <li><strong>Structure (LeaveRecord):</strong> Holds all student leave information</li>
-                                <li><strong>addLeaveRequest():</strong> Collects data and writes to file</li>
-                                <li><strong>viewAllRecords():</strong> Reads file and displays all records</li>
-                                <li><strong>markStudentReturn():</strong> Updates return status</li>
-                                <li><strong>searchRecord():</strong> Finds records by name or roll number</li>
-                            </ul>
-                        </div>
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Enter Roll Number (e.g., CS2024001)">
+                        <button id="searchBtn" class="search-btn">Search</button>
                     </div>
-                    
-                    <div class="file-card">
-                        <div class="file-header">
-                            <span class="file-icon">📝</span>
-                            <span class="file-name">leave_records.txt</span>
-                        </div>
-                        <div class="file-content">
-                            <p><strong>The data storage file</strong> - Acts like a simple database!</p>
-                            <h4>Format:</h4>
-                            <code>Name|RollNo|Room|Date|TimeOut|ExpectedReturn|Purpose|Status</code>
-                            <p>This file is created automatically when you add your first record.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="file-card">
-                        <div class="file-header">
-                            <span class="file-icon">🌐</span>
-                            <span class="file-name">index.html + style.css</span>
-                        </div>
-                        <div class="file-content">
-                            <p><strong>Visual documentation</strong> - What you're reading now!</p>
-                            <p>These files show how the system would look as a web application and explain the concepts used.</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="concepts-used">
-                    <h3>🧠 C++ Concepts Used</h3>
-                    <div class="concepts-grid">
-                        <div class="concept">
-                            <h4>Variables</h4>
-                            <p>Store temporary data like student name, roll number, etc.</p>
-                            <code>string studentName;</code>
-                        </div>
-                        <div class="concept">
-                            <h4>Structures</h4>
-                            <p>Group related data together in one unit.</p>
-                            <code>struct LeaveRecord { ... }</code>
-                        </div>
-                        <div class="concept">
-                            <h4>If-Else</h4>
-                            <p>Make decisions based on conditions.</p>
-                            <code>if (choice == 1) { ... }</code>
-                        </div>
-                        <div class="concept">
-                            <h4>Loops</h4>
-                            <p>Repeat actions (menu, reading records).</p>
-                            <code>while (getline(file, line))</code>
-                        </div>
-                        <div class="concept">
-                            <h4>Functions</h4>
-                            <p>Organize code into reusable blocks.</p>
-                            <code>void addLeaveRequest() { ... }</code>
-                        </div>
-                        <div class="concept">
-                            <h4>File Handling</h4>
-                            <p>Save and load data from files.</p>
-                            <code>ofstream outFile("data.txt");</code>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section id="run" class="tab-content">
-                <h2>🚀 How to Run This Project</h2>
-                
-                <div class="instructions">
-                    <div class="instruction-card">
-                        <div class="instruction-header">
-                            <span class="instruction-num">1</span>
-                            <h3>Open the Shell</h3>
-                        </div>
-                        <p>In Replit, click on the "Shell" tab at the bottom of the screen.</p>
-                    </div>
-                    
-                    <div class="instruction-card">
-                        <div class="instruction-header">
-                            <span class="instruction-num">2</span>
-                            <h3>Compile the Program</h3>
-                        </div>
-                        <p>Type this command and press Enter:</p>
-                        <div class="command-box">
-                            <code>g++ -o hostel_system main.cpp</code>
-                            <button class="copy-btn" title="Copy command">📋</button>
-                        </div>
-                        <p class="note">This converts your C++ code into an executable program.</p>
-                    </div>
-                    
-                    <div class="instruction-card">
-                        <div class="instruction-header">
-                            <span class="instruction-num">3</span>
-                            <h3>Run the Program</h3>
-                        </div>
-                        <p>Type this command and press Enter:</p>
-                        <div class="command-box">
-                            <code>./hostel_system</code>
-                            <button class="copy-btn" title="Copy command">📋</button>
-                        </div>
-                        <p class="note">This starts the Hostel Leave Management System!</p>
-                    </div>
-                    
-                    <div class="instruction-card">
-                        <div class="instruction-header">
-                            <span class="instruction-num">4</span>
-                            <h3>Use the Menu</h3>
-                        </div>
-                        <p>You'll see a menu with options:</p>
-                        <ul>
-                            <li><strong>[1]</strong> Add a new leave request</li>
-                            <li><strong>[2]</strong> View all leave records</li>
-                            <li><strong>[3]</strong> Mark a student as returned</li>
-                            <li><strong>[4]</strong> Search for a record</li>
-                            <li><strong>[5]</strong> Exit the system</li>
-                        </ul>
-                        <p>Just enter the number and follow the prompts!</p>
-                    </div>
-                </div>
-                
-                <div class="tips-section">
-                    <h3>💡 Tips</h3>
-                    <ul class="tips-list">
-                        <li>Your data is saved in <code>leave_records.txt</code> - it persists even after closing the program!</li>
-                        <li>You can open <code>leave_records.txt</code> to see the raw data stored.</li>
-                        <li>The program uses simple text formatting - no external libraries needed!</li>
-                        <li>Each record is stored on a new line, making it easy to understand.</li>
-                    </ul>
+                    <div id="searchResults" class="records-list"></div>
                 </div>
             </section>
         </main>
 
         <footer class="footer">
-            <p>Hostel Outing & Leave Management System - A Beginner-Friendly C++ Project</p>
-            <p class="footer-note">Built with C++ (Backend Logic) | HTML & CSS (Documentation)</p>
+            <p>Hostel Outing & Leave Management System</p>
+            <p class="footer-note">Built with Python Flask Backend | HTML, CSS & JavaScript Frontend</p>
         </footer>
+    </div>
+
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <h3 id="modalTitle">Confirm Action</h3>
+            <p id="modalMessage">Are you sure?</p>
+            <div class="modal-actions">
+                <button id="modalConfirm" class="btn-confirm">Confirm</button>
+                <button id="modalCancel" class="btn-cancel">Cancel</button>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -410,7 +134,217 @@ Priya Patel|CS2024015|B-108|12/12/2024|10:00|12/12/2024|Medical|1</pre>
                 document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
                 btn.classList.add('active');
                 document.getElementById(btn.dataset.tab).classList.add('active');
+                
+                if (btn.dataset.tab === 'view') {
+                    loadAllRecords();
+                }
             });
+        });
+
+        document.getElementById('leaveForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = {
+                studentName: document.getElementById('studentName').value,
+                rollNumber: document.getElementById('rollNumber').value,
+                roomNumber: document.getElementById('roomNumber').value,
+                dateOfLeave: document.getElementById('dateOfLeave').value,
+                timeOut: document.getElementById('timeOut').value,
+                expectedReturn: document.getElementById('expectedReturn').value,
+                purpose: document.getElementById('purpose').value
+            };
+            
+            try {
+                const response = await fetch('/api/records', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showMessage('addMessage', 'Leave request added successfully!', 'success');
+                    document.getElementById('leaveForm').reset();
+                } else {
+                    showMessage('addMessage', 'Failed to add leave request.', 'error');
+                }
+            } catch (error) {
+                showMessage('addMessage', 'Error: Could not connect to server.', 'error');
+            }
+        });
+
+        async function loadAllRecords() {
+            const recordsList = document.getElementById('recordsList');
+            recordsList.innerHTML = '<div class="loading">Loading records...</div>';
+            
+            try {
+                const response = await fetch('/api/records');
+                const records = await response.json();
+                
+                document.getElementById('totalRecords').textContent = records.length;
+                document.getElementById('outsideCount').textContent = records.filter(r => !r.hasReturned).length;
+                document.getElementById('returnedCount').textContent = records.filter(r => r.hasReturned).length;
+                
+                if (records.length === 0) {
+                    recordsList.innerHTML = '<div class="no-records">No leave records found. Add a new request to get started!</div>';
+                    return;
+                }
+                
+                recordsList.innerHTML = records.map(record => createRecordCard(record)).join('');
+                
+                document.querySelectorAll('.mark-return-btn').forEach(btn => {
+                    btn.addEventListener('click', () => markAsReturned(btn.dataset.roll));
+                });
+                
+                document.querySelectorAll('.delete-btn').forEach(btn => {
+                    btn.addEventListener('click', () => deleteRecord(btn.dataset.roll));
+                });
+            } catch (error) {
+                recordsList.innerHTML = '<div class="error">Failed to load records. Please try again.</div>';
+            }
+        }
+
+        function createRecordCard(record) {
+            const statusClass = record.hasReturned ? 'status-in' : 'status-out';
+            const statusText = record.hasReturned ? 'Returned' : 'Outside';
+            
+            return `
+                <div class="record-card ${record.hasReturned ? 'returned' : ''}">
+                    <div class="record-header">
+                        <span class="student-name">${escapeHtml(record.studentName)}</span>
+                        <span class="status ${statusClass}">${statusText}</span>
+                    </div>
+                    <div class="record-details">
+                        <div class="detail"><span>Roll:</span> ${escapeHtml(record.rollNumber)}</div>
+                        <div class="detail"><span>Room:</span> ${escapeHtml(record.roomNumber)}</div>
+                        <div class="detail"><span>Date:</span> ${escapeHtml(record.dateOfLeave)}</div>
+                        <div class="detail"><span>Time Out:</span> ${escapeHtml(record.timeOut)}</div>
+                        <div class="detail"><span>Expected Return:</span> ${escapeHtml(record.expectedReturn)}</div>
+                        <div class="detail full"><span>Purpose:</span> ${escapeHtml(record.purpose)}</div>
+                    </div>
+                    <div class="record-actions">
+                        ${!record.hasReturned ? 
+                            `<button class="mark-return-btn" data-roll="${escapeHtml(record.rollNumber)}">✅ Mark as Returned</button>` : 
+                            '<span class="returned-badge">✓ Student has returned</span>'
+                        }
+                        <button class="delete-btn" data-roll="${escapeHtml(record.rollNumber)}">🗑️ Delete</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function markAsReturned(rollNumber) {
+            if (!confirm(`Mark student with Roll Number "${rollNumber}" as returned?`)) return;
+            
+            try {
+                const response = await fetch(`/api/records/${encodeURIComponent(rollNumber)}/return`, {
+                    method: 'PUT'
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    loadAllRecords();
+                } else {
+                    alert('Failed to update record: ' + result.message);
+                }
+            } catch (error) {
+                alert('Error: Could not connect to server.');
+            }
+        }
+
+        async function deleteRecord(rollNumber) {
+            if (!confirm(`Are you sure you want to delete the record for Roll Number "${rollNumber}"?`)) return;
+            
+            try {
+                const response = await fetch(`/api/records/${encodeURIComponent(rollNumber)}`, {
+                    method: 'DELETE'
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    loadAllRecords();
+                } else {
+                    alert('Failed to delete record: ' + result.message);
+                }
+            } catch (error) {
+                alert('Error: Could not connect to server.');
+            }
+        }
+
+        document.getElementById('searchBtn').addEventListener('click', searchRecord);
+        document.getElementById('searchInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') searchRecord();
+        });
+
+        async function searchRecord() {
+            const query = document.getElementById('searchInput').value.trim();
+            const resultsDiv = document.getElementById('searchResults');
+            
+            if (!query) {
+                resultsDiv.innerHTML = '<div class="no-records">Please enter a roll number to search.</div>';
+                return;
+            }
+            
+            resultsDiv.innerHTML = '<div class="loading">Searching...</div>';
+            
+            try {
+                const response = await fetch(`/api/records/search?q=${encodeURIComponent(query)}&type=roll`);
+                const records = await response.json();
+                
+                if (records.length === 0) {
+                    resultsDiv.innerHTML = `<div class="no-records">No records found for roll number "${escapeHtml(query)}".</div>`;
+                    return;
+                }
+                
+                resultsDiv.innerHTML = `<div class="search-count">Found ${records.length} record(s):</div>` + 
+                    records.map(record => createRecordCard(record)).join('');
+                
+                document.querySelectorAll('#searchResults .mark-return-btn').forEach(btn => {
+                    btn.addEventListener('click', async () => {
+                        await markAsReturned(btn.dataset.roll);
+                        searchRecord();
+                    });
+                });
+                
+                document.querySelectorAll('#searchResults .delete-btn').forEach(btn => {
+                    btn.addEventListener('click', async () => {
+                        await deleteRecord(btn.dataset.roll);
+                        searchRecord();
+                    });
+                });
+            } catch (error) {
+                resultsDiv.innerHTML = '<div class="error">Failed to search. Please try again.</div>';
+            }
+        }
+
+        document.getElementById('refreshBtn').addEventListener('click', loadAllRecords);
+
+        function showMessage(elementId, message, type) {
+            const el = document.getElementById(elementId);
+            el.textContent = message;
+            el.className = `message ${type}`;
+            el.classList.remove('hidden');
+            
+            setTimeout(() => {
+                el.classList.add('hidden');
+            }, 3000);
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('dateOfLeave').value = today;
         });
     </script>
 </body>

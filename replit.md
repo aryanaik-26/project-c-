@@ -1,54 +1,59 @@
 # Hostel Outing & Leave Management System
 
 ## Overview
-A beginner-friendly C++ console application designed to digitize the process of managing student outings and leave requests in hostels. This system replaces manual leave letters and registers with a digital solution.
+A complete web-based Hostel Leave Management System with a Python Flask backend and interactive HTML/CSS/JavaScript frontend. This system allows hostel wardens to digitally manage student outing and leave requests.
 
 ## Project Structure
-- `main.cpp` - Core C++ program with all backend logic
-- `leave_records.txt` - Data storage file (auto-created on first use)
-- `index.html` - Visual documentation and UI mockup
-- `style.css` - Styling for documentation page
-
-## How to Run
-
-### Compile and Run the C++ Program
-```bash
-g++ -o hostel_system main.cpp
-./hostel_system
-```
-
-### View the Documentation
-Open `index.html` in a browser to see:
-- UI visualization of how the system would look as a web app
-- Detailed explanation of how backend logic works
-- Code structure breakdown
-- Step-by-step running instructions
+- `app.py` - Python Flask backend with REST API endpoints
+- `index.html` - Interactive frontend with JavaScript
+- `style.css` - Modern dark-theme styling
+- `leave_records.json` - Data storage (auto-created on first use)
+- `main.cpp` - C++ console version (for reference)
 
 ## Features
-1. **Add Leave Request** - Record student outing details
-2. **View All Records** - Display all leave records
-3. **Mark Student Return** - Update return status
-4. **Search Records** - Find records by name or roll number
-5. **Data Persistence** - All records saved to file
+1. **Add Leave Request** - Record student outing details with all required fields
+2. **View All Records** - Display all leave records with statistics
+3. **Search Records** - Find records by roll number
+4. **Mark Student Return** - Update return status when students come back
+5. **Delete Records** - Remove outdated records
+6. **Data Persistence** - All records saved to JSON file
 
-## C++ Concepts Used
-- Variables and Data Types
-- Structures (struct)
-- Functions
-- If-else statements
-- Loops (while, do-while)
-- File handling (ifstream, ofstream)
-- String manipulation
+## Technology Stack
+- **Backend:** Python Flask
+- **Frontend:** HTML5, CSS3, JavaScript (Vanilla)
+- **Data Storage:** JSON file
+- **No external dependencies** beyond Flask
+
+## API Endpoints
+- `GET /` - Serve the main HTML page
+- `GET /api/records` - Get all leave records
+- `POST /api/records` - Add a new leave record
+- `GET /api/records/search?q=&type=roll` - Search records
+- `PUT /api/records/<roll>/return` - Mark student as returned
+- `DELETE /api/records/<roll>` - Delete a record
+
+## How to Run
+The application runs automatically when you click Run. The Flask server serves the website on port 5000.
 
 ## Data Format
-Records are stored in `leave_records.txt` with this format:
+Records are stored in `leave_records.json` with this structure:
+```json
+{
+  "id": 1,
+  "studentName": "Rahul Sharma",
+  "rollNumber": "CS2024001",
+  "roomNumber": "A-204",
+  "dateOfLeave": "2024-12-15",
+  "timeOut": "09:30",
+  "expectedReturn": "2024-12-17T18:00",
+  "purpose": "Family function",
+  "hasReturned": false,
+  "createdAt": "2024-12-14T10:30:00"
+}
 ```
-Name|RollNumber|RoomNumber|DateOfLeave|TimeOut|ExpectedReturn|Purpose|ReturnStatus
-```
-Where ReturnStatus: 0 = Not returned, 1 = Returned
 
 ## Recent Changes
-- Initial project setup (December 2024)
-- Created main.cpp with full leave management functionality
-- Added HTML/CSS documentation for visual representation
-- Configured for Replit environment
+- Converted from console C++ to web-based Flask application (December 2024)
+- Added interactive frontend with JavaScript API calls
+- Implemented full CRUD operations via REST API
+- Added statistics dashboard and search functionality

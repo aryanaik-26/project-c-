@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "studentName": "Test Student",
+    "rollNumber": "TEST001",
+    "roomNumber": "A-101",
+    "dateOfLeave": "2024-12-15",
+    "timeOut": "10:00",
+    "expectedReturn": "2024-12-16T18:00",
+    "purpose": "Testing",
+    "hasReturned": false,
+    "createdAt": "2025-12-14T02:37:51.808291"
+  }
+]
